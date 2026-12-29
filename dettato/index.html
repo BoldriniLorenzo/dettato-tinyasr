@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Dettato, prova di TinyASR</title>
+<meta name="description" content="Trascrizione vocale in italiano che funziona sul telefono, anche senza rete. Basata su TinyASR.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d2f86" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161b1d" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dettato">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="preload" href="./fonts/dettato-titolo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./app.css">
+<script type="module" src="./js/app.js"></script>
+</head>
+<body>
+<div class="app" data-state="boot">
+
+  <header class="cover">
+    <h1>Dettato</h1>
+    <button id="info-open" class="quiet" type="button">Info</button>
+    <p id="status" role="status">Apro l'app</p>
+  </header>
+
+  <main id="sheet" class="sheet" tabindex="0" aria-label="Trascrizione">
+    <div class="page">
+      <div id="hint-model" class="hint" hidden>
+        <p>Per trascrivere serve il modello italiano di TinyASR. Si scarica una volta sola, poi l'app funziona anche in modalità aereo.</p>
+        <p id="hint-ios" hidden>Su iPhone installa prima l'app: tocca Condividi, poi Aggiungi alla schermata Home, e scarica il modello da lì. Safari e le app installate non condividono i dati.</p>
+      </div>
+      <p id="hint-insecure" class="hint" hidden>Questo indirizzo non è sicuro, quindi il browser non concede né il microfono né l'uso senza rete. Apri l'app da un indirizzo https, oppure da localhost.</p>
+      <p id="hint-ready" class="hint" hidden>Tocca Start e parla. Le parole a matita possono ancora cambiare, quelle a penna sono definitive.</p>
+      <div id="text" class="text" role="log" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="desk">
+    <div id="toast" class="toast" role="status" hidden>
+      <span id="toast-text"></span>
+      <button id="toast-action" type="button" hidden></button>
+    </div>
+    <button id="main" class="main" type="button" disabled>
+      <span class="fill" aria-hidden="true"></span>
+      <span class="mark" aria-hidden="true"></span>
+      <span id="main-label" class="label">Un momento</span>
+      <canvas id="pen" aria-hidden="true"></canvas>
+      <span id="time" class="time" aria-hidden="true">0:00</span>
+    </button>
+    <div class="pair">
+      <button id="reset" type="button" disabled>Reset</button>
+      <button id="copy" type="button" disabled>Copia</button>
+    </div>
+  </footer>
+</div>
+
+<dialog id="info" aria-labelledby="info-title">
+  <h2 id="info-title">Dettagli del test</h2>
+  <dl id="facts"></dl>
+  <p id="install-ios" hidden>Per usarla sempre senza rete, installala: tocca Condividi, poi Aggiungi alla schermata Home.</p>
+  <div class="choices">
+    <button id="install" type="button" hidden>Installa l'app</button>
+    <button id="info-close" type="button" autofocus>Chiudi</button>
+    <button id="forget" type="button" class="danger" hidden>Elimina il modello</button>
+  </div>
+  <p class="credits">Il motore e il modello sono di <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">TinyASR</a>, licenza Apache 2.0. L'audio viene elaborato qui e non viene inviato né salvato.</p>
+</dialog>
+
+<noscript>Questa app ha bisogno di JavaScript.</noscript>
+</body>
+</html>

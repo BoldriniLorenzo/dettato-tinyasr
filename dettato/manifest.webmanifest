@@ -1,0 +1,19 @@
+{
+  "name": "Dettato, prova di TinyASR",
+  "short_name": "Dettato",
+  "description": "Trascrizione vocale in italiano sul telefono, anche senza rete.",
+  "lang": "it",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d2f86",
+  "theme_color": "#1d2f86",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
